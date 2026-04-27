@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="panel hero">
+            <h1>AI Interview Simulator</h1>
+            <p>Practice technical + HR interviews, get instant AI feedback, and finish with a full score report.</p>
+        </section>
+
+        <section class="panel controls">
+            <label>
+                Role
+                <input id="role" type="text" value="Software Engineer" />
+            </label>
+
+            <label>
+                Questions (2-12)
+                <input id="totalQuestions" type="number" min="2" max="12" value="6" />
+            </label>
+
+            <button id="startBtn" onclick="startInterview()">Start Interview</button>
+        </section>
+
+        <section class="panel interview" id="interviewPanel">
+            <div class="row">
+                <span id="progress" class="pill">Not started</span>
+                <span id="category" class="pill subtle">Category</span>
+            </div>
+
+            <h2 id="question">Click Start Interview to begin.</h2>
+
+            <textarea id="answer" placeholder="Type your answer here..."></textarea>
+
+            <button id="submitBtn" onclick="submitAnswer()" disabled>Submit Answer</button>
+        </section>
+
+        <section class="panel feedback-panel">
+            <h3>Latest Feedback</h3>
+            <p id="feedback">Your per-question feedback will appear here.</p>
+        </section>
+
+        <section class="panel result-panel hidden" id="resultPanel">
+            <h3>Final Report</h3>
+            <p id="overallScore"></p>
+            <p id="verdict"></p>
+
+            <h4>Strengths</h4>
+            <ul id="strengths"></ul>
+
+            <h4>Improvement Tips</h4>
+            <ul id="improvements"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
